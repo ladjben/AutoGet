@@ -1,3 +1,4 @@
+import { installFranchiseIntake, installFranchiseAdmin } from './franchise.js'
 import { installPersonalLinks } from './personal-links.js'
 import express from 'express'
 import helmet from 'helmet'
@@ -41,7 +42,9 @@ export function createApp(cfg, db, erp, meta) {
   app.use(express.json({ limit: '2mb' }))
   installJobs(app, db, erp, cfg, meta)
   installPersonalLinks(app, db, cfg)
+  installFranchiseIntake(app, db, cfg)
   installAuth(app, cfg, db)
+  installFranchiseAdmin(app, db)
   installApi(app, db, erp, cfg, meta)
   app.use('/api', (req, res) =>
     res.status(404).json({ error: 'Route inconnue.' }),

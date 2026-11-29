@@ -23,6 +23,7 @@ import SupplierAccess from './components/SupplierAccess'
 import ValidatedEntries from './components/ValidatedEntries'
 import PendingEntries from './components/PendingEntries'
 import WhatsAppMarketing from './components/WhatsAppMarketing'
+import FranchiseLeads from './components/FranchiseLeads'
 import PageSurface from './components/PageSurface'
 
 /**
@@ -59,6 +60,8 @@ const AppContent = () => {
 
   const renderView = () => {
     switch (activeView) {
+      case 'franchise-leads':
+        return isAdmin() ? <FranchiseLeads /> : <Dashboard />
       case 'whatsapp-marketing':
         return isAdmin() ? <WhatsAppMarketing /> : <Dashboard />
       case 'dashboard':

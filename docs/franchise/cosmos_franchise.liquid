@@ -1,0 +1,262 @@
+{% liquid
+  assign cf_id = 'CosmosFranchise-' | append: section.id
+%}
+<section data-intake="https://autoget-tau.vercel.app/api/marketing/franchise/apply" data-sending="{{ 'sending' | t | escape }}" data-failed="{{ 'intake_error' | t | escape }}" class="cosmos-franchise" aria-labelledby="cf-title-{{ section.id }}" lang="fr" dir="ltr">
+<div class="cf-shell">
+<div class="cf-topline"><a class="cf-brand" href="{{ routes.root_url }}">COSMOS</a><span>{{ 'network' | t }}</span></div>
+<div class="cf-layout"><div class="cf-story"><p class="cf-eyebrow">{{ 'eyebrow' | t }}</p><h1 id="cf-title-{{ section.id }}">{{ 'title' | t }}<br>{{ 'title_two' | t }}<span>{{ 'title_three' | t }}</span></h1><p class="cf-intro">{{ 'intro' | t }}</p><a class="cf-cta" href="#cf-panel-{{ section.id }}">{{ 'cta' | t }} <span aria-hidden="true">↗</span></a><ol class="cf-steps"><li><b>01</b><div><strong>{{ 'step_1' | t }}</strong><p>{{ 'step_1_body' | t }}</p></div></li><li><b>02</b><div><strong>{{ 'step_2' | t }}</strong><p>{{ 'step_2_body' | t }}</p></div></li><li><b>03</b><div><strong>{{ 'step_3' | t }}</strong><p>{{ 'step_3_body' | t }}</p></div></li></ol><p class="cf-small">{{ 'no_commitment' | t }}</p>{% if section.settings.store_image != blank %}<figure class="cf-photo">{{ section.settings.store_image | image_url: width: 1000 | image_tag: widths: '400, 600, 800, 1000', sizes: '(max-width: 900px) 90vw, 40vw', loading: 'lazy' }}</figure>{% endif %}</div>
+<div class="cf-panel" id="cf-panel-{{ section.id }}"><h2>{{ 'form_title' | t }}</h2><p>{{ 'required_note' | t }}</p>
+{% form 'contact', id: cf_id %}
+<div hidden aria-hidden="true"><label>{{ 'website' | t }}<input type="text" name="cf_website" tabindex="-1" autocomplete="off"></label></div><input type="hidden" name="contact[Objet de la demande]" value="Candidature franchise COSMOS Algérie">
+{% if form.posted_successfully? %}<div class="cf-message cf-sent" role="status" tabindex="-1"><strong>{{ 'success_title' | t }}</strong><p>{{ 'success_body' | t }}</p></div>{% else %}
+{% if form.errors %}<div class="cf-message cf-error" role="alert"><strong>{{ 'error_title' | t }}</strong>{{ form.errors | default_errors }}</div>{% endif %}
+<fieldset><legend>{{ 'identity' | t }}</legend><div class="cf-grid"><label class="cf-field" for="cf-name-{{ section.id }}"><span>{{ 'name' | t }} <span aria-hidden="true">*</span></span><input id="cf-name-{{ section.id }}" name="contact[name]" type="text" required autocomplete="name" maxlength="120" value="{{ form.name | escape }}"></label><label class="cf-field" for="cf-phone-{{ section.id }}"><span>{{ 'phone' | t }} <span aria-hidden="true">*</span></span><input id="cf-phone-{{ section.id }}" name="contact[phone]" type="tel" required autocomplete="tel" inputmode="tel" dir="ltr" maxlength="30" value="{{ form.phone | escape }}"></label><label class="cf-field" for="cf-email-{{ section.id }}"><span>{{ 'email' | t }} <span aria-hidden="true">*</span></span><input id="cf-email-{{ section.id }}" name="contact[email]" type="email" required autocomplete="email" dir="ltr" maxlength="254" value="{{ form.email | escape }}"></label><label class="cf-field" for="cf-activity-{{ section.id }}"><span>{{ 'activity' | t }} <span aria-hidden="true">*</span></span><input id="cf-activity-{{ section.id }}" name="contact[Activité actuelle]" type="text" required maxlength="160"></label></div></fieldset><fieldset><legend>{{ 'project' | t }}</legend><div class="cf-grid"><label class="cf-field" for="cf-wilaya-{{ section.id }}"><span>{{ 'wilaya' | t }} <span aria-hidden="true">*</span></span><input id="cf-wilaya-{{ section.id }}" name="contact[Wilaya]" type="text" required autocomplete="address-level1" maxlength="100"></label><label class="cf-field" for="cf-city-{{ section.id }}"><span>{{ 'city' | t }} <span aria-hidden="true">*</span></span><input id="cf-city-{{ section.id }}" name="contact[Ville et quartier]" type="text" required autocomplete="address-level2" maxlength="180"></label><label class="cf-field" for="cf-local-{{ section.id }}"><span>{{ 'local' | t }} <span aria-hidden="true">*</span></span><select id="cf-local-{{ section.id }}" name="contact[Situation du local]" required><option value="">{{ 'choose' | t }}</option><option value="Oui, un local disponible">{{ 'local_opt_0' | t }}</option><option value="Un emplacement identifié">{{ 'local_opt_1' | t }}</option><option value="Non, je suis en recherche">{{ 'local_opt_2' | t }}</option></select></label><label class="cf-field" for="cf-surface-{{ section.id }}"><span>{{ 'surface' | t }}</span><input id="cf-surface-{{ section.id }}" name="contact[Surface du local en m2]" type="number" min="1" max="100000" step="1" inputmode="numeric"></label><label class="cf-field" for="cf-budget-{{ section.id }}"><span>{{ 'budget' | t }}</span><input id="cf-budget-{{ section.id }}" name="contact[Apport personnel en DA]" type="number" min="0" step="1000" inputmode="numeric"></label><label class="cf-field" for="cf-timeline-{{ section.id }}"><span>{{ 'timeline' | t }} <span aria-hidden="true">*</span></span><select id="cf-timeline-{{ section.id }}" name="contact[Délai envisagé]" required><option value="">{{ 'choose' | t }}</option><option value="Dans moins de 3 mois">{{ 'timeline_opt_0' | t }}</option><option value="Dans 3 à 6 mois">{{ 'timeline_opt_1' | t }}</option><option value="Dans 6 à 12 mois">{{ 'timeline_opt_2' | t }}</option><option value="Mon projet est encore à définir">{{ 'timeline_opt_3' | t }}</option></select></label><label class="cf-field" for="cf-experience-{{ section.id }}"><span>{{ 'experience' | t }} <span aria-hidden="true">*</span></span><select id="cf-experience-{{ section.id }}" name="contact[Expérience commerciale]" required><option value="">{{ 'choose' | t }}</option><option value="Je gère ou ai déjà géré un magasin">{{ 'experience_opt_0' | t }}</option><option value="J’ai une expérience dans la vente">{{ 'experience_opt_1' | t }}</option><option value="Je débute dans le commerce">{{ 'experience_opt_2' | t }}</option></select></label><label class="cf-field" for="cf-involvement-{{ section.id }}"><span>{{ 'involvement' | t }} <span aria-hidden="true">*</span></span><select id="cf-involvement-{{ section.id }}" name="contact[Implication]" required><option value="">{{ 'choose' | t }}</option><option value="Je souhaite le gérer au quotidien">{{ 'involvement_opt_0' | t }}</option><option value="Je souhaite investir avec un gérant">{{ 'involvement_opt_1' | t }}</option><option value="À définir ensemble">{{ 'involvement_opt_2' | t }}</option></select></label><label class="cf-field cf-wide" for="cf-message-{{ section.id }}"><span>{{ 'message' | t }} <span aria-hidden="true">*</span></span><textarea id="cf-message-{{ section.id }}" name="contact[body]" rows="5" required maxlength="5000">{{ form.body | escape }}</textarea></label></div></fieldset>
+<div class="cf-intake-status cf-message cf-error" role="alert" tabindex="-1" hidden></div><noscript><p class="cf-small">{{ 'no_script' | t }}</p></noscript><label class="cf-consent" for="cf-consent-{{ section.id }}"><input type="checkbox" id="cf-consent-{{ section.id }}" name="contact[Accord de contact]" value="Oui, pour ma candidature franchise" required><span>{{ 'consent' | t }} {% if shop.privacy_policy != blank %}<a href="{{ shop.privacy_policy.url }}">{{ 'privacy' | t }}</a>{% endif %}</span></label><button class="cf-submit" type="submit">{{ 'send' | t }}<span aria-hidden="true">↗</span></button><p class="cf-small">{{ 'note' | t }}</p>{% endif %}{% endform %}</div></div>
+<div class="cf-faq"><h2>{{ 'faq' | t }}</h2><details><summary>{{ 'faq_q_0' | t }}</summary><p>{{ 'faq_a_0' | t }}</p></details><details><summary>{{ 'faq_q_1' | t }}</summary><p>{{ 'faq_a_1' | t }}</p></details><details><summary>{{ 'faq_q_2' | t }}</summary><p>{{ 'faq_a_2' | t }}</p></details></div></div></section>
+{% stylesheet %}
+
+.cosmos-franchise{--cf-ink:#161616;--cf-paper:#f5f3ee;--cf-accent:#d5ba92;color:var(--cf-ink);background:var(--cf-paper);font-family:Arial,sans-serif;line-height:1.6;text-align:left;direction:ltr;width:100%;isolation:isolate}
+.cosmos-franchise *{box-sizing:border-box}.cosmos-franchise [hidden]{display:none!important}
+.cosmos-franchise .cf-shell{max-width:1320px;margin:auto;padding:60px 5vw 76px}
+.cosmos-franchise .cf-topline{display:flex;align-items:center;justify-content:space-between;gap:20px;border-bottom:1px solid #ccc8be;padding-bottom:22px;margin-bottom:56px;font-size:12px;letter-spacing:.14em;text-transform:uppercase}
+.cosmos-franchise .cf-brand{font-size:24px;letter-spacing:-.06em;font-weight:900;color:inherit;text-decoration:none}
+.cosmos-franchise .cf-layout{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.15fr);gap:7%;align-items:start}
+.cosmos-franchise h1{font-size:clamp(42px,5.4vw,78px);font-weight:800;line-height:1.02;letter-spacing:-.065em;margin:16px 0 26px;color:var(--cf-ink);text-transform:none}
+.cosmos-franchise h1 span{display:block;color:#78746b}.cosmos-franchise .cf-eyebrow{font-size:11px;text-transform:uppercase;letter-spacing:.18em;font-weight:700;margin:0}
+.cosmos-franchise .cf-intro{font-size:18px;color:#55534e;max-width:440px;margin:0 0 28px}
+.cosmos-franchise .cf-cta{display:inline-flex;align-items:center;gap:28px;color:var(--cf-ink);font-weight:700;text-underline-offset:6px;min-height:44px}
+.cosmos-franchise .cf-steps{list-style:none;margin:46px 0 28px;padding:0;border-top:1px solid #ccc8be}
+.cosmos-franchise .cf-steps li{display:flex;gap:18px;padding:20px 0;border-bottom:1px solid #ccc8be;font-size:15px}.cosmos-franchise .cf-steps b{font-size:11px;letter-spacing:.1em;margin-top:4px;color:#807365}.cosmos-franchise .cf-steps strong{display:block;font-size:17px;margin-bottom:3px}.cosmos-franchise .cf-steps p{margin:0;color:#67635b}
+.cosmos-franchise .cf-small{font-size:13px;color:#6a665d;margin:16px 0}.cosmos-franchise .cf-photo{margin:30px 0 0}.cosmos-franchise .cf-photo img{display:block;width:100%;height:auto;border-radius:4px}
+.cosmos-franchise .cf-panel{min-width:0;background:#fff;border:1px solid #dfdcd5;border-radius:12px;padding:34px;box-shadow:0 16px 44px #302a2110;scroll-margin-top:30px}
+.cosmos-franchise .cf-panel h2{margin:0 0 8px;font-size:28px;line-height:1.2;letter-spacing:-.04em;color:var(--cf-ink)}
+.cosmos-franchise .cf-panel>p{margin:0 0 22px;font-size:14px;color:#67635b}
+.cosmos-franchise fieldset{min-width:0;border:0;padding:0;margin:26px 0}.cosmos-franchise legend{display:block;width:100%;font-size:12px;text-transform:uppercase;letter-spacing:.08em;font-weight:700;padding:0 0 13px;border-bottom:1px solid #e7e4df;margin-bottom:16px}
+.cosmos-franchise .cf-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:18px 14px}.cosmos-franchise .cf-field{display:flex;flex-direction:column;gap:7px;min-width:0;font-size:13px;font-weight:700;margin:0}.cosmos-franchise .cf-wide{grid-column:1/-1}
+.cosmos-franchise input:not([type=checkbox]),.cosmos-franchise select,.cosmos-franchise textarea{width:100%;min-width:0;min-height:48px;border:1px solid #cfcac1;border-radius:5px;background:#fff;color:#161616;padding:11px 12px;font:400 16px/1.45 Arial,sans-serif;box-shadow:none;margin:0}
+.cosmos-franchise textarea{resize:vertical;min-height:116px}.cosmos-franchise :is(input,select,textarea,button,a,summary):focus-visible{outline:3px solid #94754d;outline-offset:3px}.cosmos-franchise .cf-consent{display:flex;gap:12px;align-items:flex-start;font-size:13px;line-height:1.6;margin:22px 0;color:#55534e}.cosmos-franchise input[type=checkbox]{appearance:auto;position:static;width:19px;height:19px;flex:0 0 19px;margin:3px 0 0;accent-color:#161616}.cosmos-franchise .cf-consent a{color:inherit}
+.cosmos-franchise .cf-submit{display:flex;width:100%;justify-content:space-between;align-items:center;gap:12px;padding:17px 20px;border:1px solid #161616;border-radius:5px;background:#161616;color:#fff;font:700 16px/1.4 Arial,sans-serif;cursor:pointer;min-height:58px}.cosmos-franchise .cf-submit:hover{background:#39352f}.cosmos-franchise .cf-submit:disabled{opacity:.6;cursor:default}
+.cosmos-franchise .cf-message{padding:20px;border:1px solid #22764e;border-radius:6px;background:#eef7f1;color:#16492e;margin:22px 0}.cosmos-franchise .cf-error{border-color:#a93131;background:#fff2f2;color:#8a2020}.cosmos-franchise .cf-message p{margin:6px 0 0}
+.cosmos-franchise .cf-faq{margin-top:64px;border-top:1px solid #ccc8be;padding-top:30px}.cosmos-franchise .cf-faq h2{font-size:28px;letter-spacing:-.04em;margin:0 0 20px}.cosmos-franchise details{border-bottom:1px solid #ccc8be;padding:18px 0}.cosmos-franchise summary{font-weight:700;font-size:16px;cursor:pointer}.cosmos-franchise details p{color:#5f5b53;max-width:800px;margin:12px 0 0}
+@media(max-width:900px){.cosmos-franchise .cf-layout{grid-template-columns:1fr;gap:32px}.cosmos-franchise .cf-shell{padding:32px 6vw 48px}.cosmos-franchise .cf-topline{margin-bottom:32px}.cosmos-franchise h1{max-width:620px;font-size:clamp(42px,8vw,70px)}.cosmos-franchise .cf-intro{max-width:620px}.cosmos-franchise .cf-steps{margin-top:28px}.cosmos-franchise .cf-photo{max-width:480px}}
+@media(max-width:480px){.cosmos-franchise .cf-panel{padding:22px 18px}.cosmos-franchise .cf-grid{grid-template-columns:1fr}.cosmos-franchise .cf-topline{font-size:10px;gap:12px}.cosmos-franchise .cf-brand{font-size:22px}.cosmos-franchise .cf-intro{font-size:16px}.cosmos-franchise .cf-panel h2{font-size:26px}}
+
+{% endstylesheet %}
+{% javascript %}
+(() => {
+  function bind(root) {
+    if (root.dataset.bound) return;
+    root.dataset.bound = 'true';
+    const form = root.querySelector('form');
+    const storageKey = 'cosmos-franchise-pending';
+    if (root.querySelector('.cf-sent')) {
+      try { sessionStorage.removeItem(storageKey); } catch (_) {}
+      return;
+    }
+    if (!form) return;
+    let saved = false, busy = false, pending = null;
+    const status = root.querySelector('.cf-intake-status');
+    form.addEventListener('submit', async (event) => {
+      if (saved) return;
+      event.preventDefault();
+      if (busy || !form.reportValidity()) return;
+      busy = true;
+      status.hidden = true;
+      const data = new FormData(form);
+      const get = key => String(data.get('contact[' + key + ']') || '');
+      const profile = {
+        name:get('name'), phone:get('phone'), email:get('email'), activity:get('Activité actuelle'),
+        wilaya:get('Wilaya'), city:get('Ville et quartier'), local:get('Situation du local'),
+        surface:get('Surface du local en m2'), budget:get('Apport personnel en DA'),
+        timeline:get('Délai envisagé'), experience:get('Expérience commerciale'), involvement:get('Implication'),
+        message:get('body'), consent:!!data.get('contact[Accord de contact]'), website:String(data.get('cf_website') || '')
+      };
+      const button = form.querySelector('[type="submit"]');
+      const original = button.textContent;
+      const controls = [...form.querySelectorAll('input:not([type="hidden"]), select, textarea, button')].filter(el => !el.disabled);
+      controls.forEach(el => { el.disabled = true; });
+      button.textContent = root.dataset.sending;
+      try {
+        const digest = await crypto.subtle.digest('SHA-256',new TextEncoder().encode(JSON.stringify(profile)));
+        const fingerprint = Array.from(new Uint8Array(digest),v=>v.toString(16).padStart(2,'0')).join('');
+        try { pending = JSON.parse(sessionStorage.getItem(storageKey)) || pending; } catch (_) {}
+        if (!pending || pending.fingerprint !== fingerprint) pending = { fingerprint, requestId:crypto.randomUUID() };
+        try { sessionStorage.setItem(storageKey,JSON.stringify(pending)); } catch (_) {}
+        const response = await fetch(root.dataset.intake,{
+          method:'POST',credentials:'omit',headers:{'Content-Type':'application/json'},
+          body:JSON.stringify({...profile,requestId:pending.requestId}),signal:AbortSignal.timeout(20000)
+        });
+        const result = await response.json();
+        if (!response.ok || !result.received) throw new Error(result.error || root.dataset.failed);
+        saved = true;
+        controls.forEach(el=>{el.disabled=false;});
+        button.textContent = original;
+        form.requestSubmit(button);
+      } catch (error) {
+        status.textContent = error.name === 'TypeError' || error.name === 'TimeoutError' ? root.dataset.failed : error.message;
+        status.hidden = false;
+        status.focus();
+        controls.forEach(el=>{el.disabled=false;});
+        button.textContent = original;
+      } finally { busy = false; }
+    });
+  }
+  document.querySelectorAll('.cosmos-franchise[data-intake]').forEach(bind);
+  document.addEventListener('shopify:section:load',event=>event.target.querySelectorAll('.cosmos-franchise[data-intake]').forEach(bind));
+})();
+{% endjavascript %}
+{% schema %}
+{
+  "name": "COSMOS — Franchise",
+  "limit": 1,
+  "enabled_on": {
+    "templates": [
+      "page"
+    ]
+  },
+  "settings": [
+    {
+      "type": "image_picker",
+      "id": "store_image",
+      "label": "Photo réelle de votre magasin (facultative)"
+    }
+  ],
+  "locales": {
+    "fr": {
+      "network": "Algérie · Projet de franchise",
+      "eyebrow": "Entreprendre avec COSMOS",
+      "title": "Votre ville.",
+      "title_two": "Votre ambition.",
+      "title_three": "Un magasin COSMOS.",
+      "intro": "Vous souhaitez ouvrir un magasin COSMOS en Algérie ? Présentez-nous votre projet, votre emplacement et votre expérience. Construisons la suite de la discussion ensemble.",
+      "cta": "Présenter mon projet",
+      "step_1": "Présentez votre projet",
+      "step_1_body": "Quelques informations pour comprendre votre profil et la ville envisagée.",
+      "step_2": "Échangeons sur les possibilités",
+      "step_2_body": "L’équipe COSMOS étudie votre demande et vous recontacte pour en discuter.",
+      "step_3": "Définissons les prochaines étapes",
+      "step_3_body": "L’emplacement, le budget et les conditions seront examinés ensemble.",
+      "no_commitment": "Une première prise de contact, sans engagement. La candidature ne vaut pas accord de franchise.",
+      "form_title": "Parlez-nous de votre projet",
+      "required_note": "Les champs marqués d’un * sont obligatoires.",
+      "success_title": "Votre candidature a bien été envoyée.",
+      "success_body": "Merci pour votre intérêt. L’équipe COSMOS prendra connaissance de votre projet et pourra vous contacter par téléphone ou par e-mail.",
+      "error_title": "La demande n’a pas pu être envoyée. Vérifiez les informations ci-dessous.",
+      "identity": "01 / Vos coordonnées",
+      "name": "Nom et prénom",
+      "phone": "Téléphone / WhatsApp",
+      "email": "Adresse e-mail",
+      "activity": "Votre activité actuelle",
+      "project": "02 / Votre futur magasin",
+      "wilaya": "Wilaya envisagée",
+      "city": "Ville et quartier",
+      "choose": "Choisir une réponse",
+      "local_opt_0": "Oui, un local disponible",
+      "local_opt_1": "Un emplacement identifié",
+      "local_opt_2": "Non, je suis en recherche",
+      "local": "Avez-vous un local ?",
+      "surface": "Surface estimée du local (m²)",
+      "budget": "Apport personnel envisagé (DA)",
+      "timeline_opt_0": "Dans moins de 3 mois",
+      "timeline_opt_1": "Dans 3 à 6 mois",
+      "timeline_opt_2": "Dans 6 à 12 mois",
+      "timeline_opt_3": "Mon projet est encore à définir",
+      "timeline": "Quand souhaitez-vous ouvrir ?",
+      "experience_opt_0": "Je gère ou ai déjà géré un magasin",
+      "experience_opt_1": "J’ai une expérience dans la vente",
+      "experience_opt_2": "Je débute dans le commerce",
+      "experience": "Votre expérience dans le commerce",
+      "involvement_opt_0": "Je souhaite le gérer au quotidien",
+      "involvement_opt_1": "Je souhaite investir avec un gérant",
+      "involvement_opt_2": "À définir ensemble",
+      "involvement": "Votre implication dans le magasin",
+      "message": "Votre projet en quelques mots",
+      "consent": "J’accepte que COSMOS Algérie utilise ces informations pour étudier ma candidature et me contacter au sujet de mon projet.",
+      "privacy": "Politique de confidentialité",
+      "send": "Envoyer ma candidature",
+      "note": "Vos informations sont demandées pour cette candidature. Ce formulaire ne vous inscrit pas à une newsletter.",
+      "faq": "Avant de vous lancer",
+      "faq_q_0": "Puis-je candidater sans avoir de local ?",
+      "faq_a_0": "Oui. Indiquez la ville et le quartier envisagés, ainsi que votre situation actuelle. L’emplacement pourra être abordé lors des échanges.",
+      "faq_q_1": "Quel budget faut-il prévoir ?",
+      "faq_a_1": "Le budget dépend notamment du local et du projet. Indiquez l’apport que vous envisagez, si vous le connaissez. Les conditions financières seront à confirmer avec COSMOS.",
+      "faq_q_2": "Que se passe-t-il après ma demande ?",
+      "faq_a_2": "Votre candidature est transmise à l’équipe COSMOS. Elle permet d’engager un échange ; elle ne constitue ni une réservation de territoire ni une validation de franchise.",
+      "sending": "Enregistrement de votre candidature…",
+      "intake_error": "Impossible d’enregistrer la candidature pour le moment. Vos informations sont conservées dans ce formulaire : veuillez réessayer.",
+      "website": "Site web",
+      "no_script": "Activez JavaScript pour enregistrer votre candidature dans notre espace de suivi. Sans JavaScript, seul le formulaire de contact par e-mail est envoyé."
+    },
+    "en": {
+      "network": "Algérie · Projet de franchise",
+      "eyebrow": "Entreprendre avec COSMOS",
+      "title": "Votre ville.",
+      "title_two": "Votre ambition.",
+      "title_three": "Un magasin COSMOS.",
+      "intro": "Vous souhaitez ouvrir un magasin COSMOS en Algérie ? Présentez-nous votre projet, votre emplacement et votre expérience. Construisons la suite de la discussion ensemble.",
+      "cta": "Présenter mon projet",
+      "step_1": "Présentez votre projet",
+      "step_1_body": "Quelques informations pour comprendre votre profil et la ville envisagée.",
+      "step_2": "Échangeons sur les possibilités",
+      "step_2_body": "L’équipe COSMOS étudie votre demande et vous recontacte pour en discuter.",
+      "step_3": "Définissons les prochaines étapes",
+      "step_3_body": "L’emplacement, le budget et les conditions seront examinés ensemble.",
+      "no_commitment": "Une première prise de contact, sans engagement. La candidature ne vaut pas accord de franchise.",
+      "form_title": "Parlez-nous de votre projet",
+      "required_note": "Les champs marqués d’un * sont obligatoires.",
+      "success_title": "Votre candidature a bien été envoyée.",
+      "success_body": "Merci pour votre intérêt. L’équipe COSMOS prendra connaissance de votre projet et pourra vous contacter par téléphone ou par e-mail.",
+      "error_title": "La demande n’a pas pu être envoyée. Vérifiez les informations ci-dessous.",
+      "identity": "01 / Vos coordonnées",
+      "name": "Nom et prénom",
+      "phone": "Téléphone / WhatsApp",
+      "email": "Adresse e-mail",
+      "activity": "Votre activité actuelle",
+      "project": "02 / Votre futur magasin",
+      "wilaya": "Wilaya envisagée",
+      "city": "Ville et quartier",
+      "choose": "Choisir une réponse",
+      "local_opt_0": "Oui, un local disponible",
+      "local_opt_1": "Un emplacement identifié",
+      "local_opt_2": "Non, je suis en recherche",
+      "local": "Avez-vous un local ?",
+      "surface": "Surface estimée du local (m²)",
+      "budget": "Apport personnel envisagé (DA)",
+      "timeline_opt_0": "Dans moins de 3 mois",
+      "timeline_opt_1": "Dans 3 à 6 mois",
+      "timeline_opt_2": "Dans 6 à 12 mois",
+      "timeline_opt_3": "Mon projet est encore à définir",
+      "timeline": "Quand souhaitez-vous ouvrir ?",
+      "experience_opt_0": "Je gère ou ai déjà géré un magasin",
+      "experience_opt_1": "J’ai une expérience dans la vente",
+      "experience_opt_2": "Je débute dans le commerce",
+      "experience": "Votre expérience dans le commerce",
+      "involvement_opt_0": "Je souhaite le gérer au quotidien",
+      "involvement_opt_1": "Je souhaite investir avec un gérant",
+      "involvement_opt_2": "À définir ensemble",
+      "involvement": "Votre implication dans le magasin",
+      "message": "Votre projet en quelques mots",
+      "consent": "J’accepte que COSMOS Algérie utilise ces informations pour étudier ma candidature et me contacter au sujet de mon projet.",
+      "privacy": "Politique de confidentialité",
+      "send": "Envoyer ma candidature",
+      "note": "Vos informations sont demandées pour cette candidature. Ce formulaire ne vous inscrit pas à une newsletter.",
+      "faq": "Avant de vous lancer",
+      "faq_q_0": "Puis-je candidater sans avoir de local ?",
+      "faq_a_0": "Oui. Indiquez la ville et le quartier envisagés, ainsi que votre situation actuelle. L’emplacement pourra être abordé lors des échanges.",
+      "faq_q_1": "Quel budget faut-il prévoir ?",
+      "faq_a_1": "Le budget dépend notamment du local et du projet. Indiquez l’apport que vous envisagez, si vous le connaissez. Les conditions financières seront à confirmer avec COSMOS.",
+      "faq_q_2": "Que se passe-t-il après ma demande ?",
+      "faq_a_2": "Votre candidature est transmise à l’équipe COSMOS. Elle permet d’engager un échange ; elle ne constitue ni une réservation de territoire ni une validation de franchise.",
+      "sending": "Enregistrement de votre candidature…",
+      "intake_error": "Impossible d’enregistrer la candidature pour le moment. Vos informations sont conservées dans ce formulaire : veuillez réessayer.",
+      "website": "Site web",
+      "no_script": "Activez JavaScript pour enregistrer votre candidature dans notre espace de suivi. Sans JavaScript, seul le formulaire de contact par e-mail est envoyé."
+    }
+  },
+  "presets": [
+    {
+      "name": "COSMOS — Franchise"
+    }
+  ]
+}
+{% endschema %}

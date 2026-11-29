@@ -49,6 +49,7 @@ const adminNavSections = [
   {
     title: 'Opérations',
     items: [
+      { id: 'franchise-leads', label: 'Candidatures franchise', icon: Store, adminOnly: true },
       { id: 'whatsapp-marketing', label: 'WhatsApp Marketing', icon: MessageCircle, adminOnly: true },
       { id: 'depenses', label: 'Dépenses', icon: PiggyBank },
       { id: 'colis', label: 'Colis envoyés', icon: Boxes },
