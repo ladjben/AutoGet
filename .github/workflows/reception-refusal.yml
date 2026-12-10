@@ -1,0 +1,40 @@
+name: Vérifier le refus de réception
+on:
+  pull_request:
+    paths:
+      - '.github/workflows/reception-refusal.yml'
+      - 'sql/migration-acces-fournisseur-employe.sql'
+      - 'supabase/migrations/*refus_reception.sql'
+      - 'tests/receptions/refus.sql'
+permissions:
+  contents: read
+jobs:
+  postgres:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    services:
+      postgres:
+        image: postgres:16
+        env:
+          POSTGRES_PASSWORD: local-test
+        ports:
+          - 5432/tcp
+        options: --health-cmd pg_isready --health-interval 2s --health-timeout 5s --health-retries 10
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - name: Tester sur une base éphémère
+        env:
+          PGHOST: 127.0.0.1
+          PGPORT: ${{ job.services.postgres.ports[5432] }}
+          PGUSER: postgres
+          PGPASSWORD: local-test
+        run: |
+          psql -X -v ON_ERROR_STOP=1 \
+            -c 'CREATE EXTENSION "uuid-ossp"' \
+            -f sql/supabase-schema-complet.sql \
+            -f sql/migration-acces-fournisseur-employe.sql \
+            -f supabase/migrations/20261210150000_refus_reception.sql \
+            -f supabase/migrations/20261210150000_refus_reception.sql \
+            -f tests/receptions/refus.sql

@@ -68,6 +68,7 @@ export const DataProvider = ({ children }) => {
         const { data, error, count } = await supabase
           .from('entrees')
           .select('id, date, paye, fournisseur_id, statut', { count: 'exact' })
+          .or('statut.is.null,statut.neq.refuse')
           .order('date', { ascending: false })
           .range(page * pageSize, (page + 1) * pageSize - 1)
         
@@ -1210,6 +1211,19 @@ export const DataProvider = ({ children }) => {
     }
   }
 
+  async function refuserEntree(entreeId, actorId) {
+    const { data, error } = await supabase
+      .from('entrees')
+      .update({ statut: 'refuse', refused_by: actorId })
+      .eq('id', entreeId)
+      .eq('statut', 'en_attente')
+      .select('id')
+      .maybeSingle()
+    if (error) throw error
+    await fetchEntrees()
+    return Boolean(data)
+  }
+
   async function validateEntree({ entreeId, fournisseurId, lignesRecues, validatedBy }) {
     try {
       const lignesDetail = await fetchEntreeLignesDetail(entreeId)
@@ -1247,7 +1261,7 @@ export const DataProvider = ({ children }) => {
       }
 
       const statut = totalManquePaires > 0 ? 'litige' : 'valide'
-      const { error: entreeError } = await supabase
+      const { data: updatedEntree, error: entreeError } = await supabase
         .from('entrees')
         .update({
           statut,
@@ -1255,7 +1269,11 @@ export const DataProvider = ({ children }) => {
           validated_by: validatedBy || null,
         })
         .eq('id', entreeId)
+        .eq('statut', 'en_attente')
+        .select('id')
+        .maybeSingle()
       if (entreeError) throw entreeError
+      if (!updatedEntree) throw new Error('Cette réception a déjà été traitée.')
 
       if (totalManquePaires > 0 && fournisseurId) {
         const { error: notifError } = await supabase
@@ -1364,7 +1382,7 @@ export const DataProvider = ({ children }) => {
         addDepenseCategory, deleteDepenseCategory,
         addEntreeWithLines,
         updateEntreeLigne, addEntreeLigne, deleteEntreeLigne,
-        assignProduit, unassignProduit, validateEntree, markNotificationRead, createCompte,
+        assignProduit, unassignProduit, validateEntree, refuserEntree, markNotificationRead, createCompte,
         addColis, updateColis, deleteColis,
         addSalary, updateSalary, deleteSalary,
         addAcompte, deleteAcompte, restoreAcompte, fetchAcompteAuditLogs,

@@ -3,9 +3,10 @@
  * Formules manque, qteRecue initiale, validateEntree, payload,
  * règle valide/litige et notification fournisseur inchangés.
  */
-import { useState, useEffect, useCallback, useMemo } from 'react';
+import { useState, useEffect, useCallback, useMemo, useRef } from 'react';
 import { useData } from '../context/UnifiedDataContext';
 import { useAuth } from '../context/AuthContext';
+import RefuserReception from './RefuserReception';
 import { USE_SUPABASE } from '../config';
 import { useToast } from '@/hooks/use-toast';
 import { Button } from '@/components/ui/button';
@@ -105,14 +106,17 @@ const EmployeeValidation = () => {
   const [loadingLignes, setLoadingLignes] = useState(false);
   const [submitting, setSubmitting] = useState(false);
   const [confirmOpen, setConfirmOpen] = useState(false);
+  const listRequest = useRef(0);
 
   const loadEntreesEnAttente = useCallback(async () => {
     if (!dataCtx?.fetchEntreesEnAttente) return;
+    const request = ++listRequest.current;
     setLoadingList(true);
     try {
       const data = await dataCtx.fetchEntreesEnAttente();
-      setEntreesEnAttente(data || []);
+      if (request === listRequest.current) setEntreesEnAttente(data || []);
     } catch (e) {
+      if (request !== listRequest.current) return;
       console.error('Erreur chargement envois en attente:', e);
       toast({
         variant: 'destructive',
@@ -120,7 +124,7 @@ const EmployeeValidation = () => {
         description: e?.message || 'Impossible de charger les envois en attente',
       });
     } finally {
-      setLoadingList(false);
+      if (request === listRequest.current) setLoadingList(false);
     }
   }, [dataCtx, toast]);
 
@@ -128,6 +132,7 @@ const EmployeeValidation = () => {
     if (USE_SUPABASE) {
       loadEntreesEnAttente();
     }
+    return () => { listRequest.current += 1; };
   }, [loadEntreesEnAttente]);
 
   const openValidation = async (entree) => {
@@ -473,34 +478,45 @@ const EmployeeValidation = () => {
                 </div>
               )}
 
-              <Separator />
-
-              <div className="flex flex-col gap-2 sm:flex-row sm:items-center sm:justify-between">
-                <p className="text-xs text-muted-foreground">
-                  Statut produit :{' '}
-                  <span className="font-semibold text-foreground">
-                    {statutPrevu === 'litige' ? 'litige' : 'valide'}
-                  </span>
-                  {hasManque
-                    ? ' — notification fournisseur à l’enregistrement.'
-                    : ' — réception conforme.'}
-                </p>
-                <Button
-                  type="button"
-                  onClick={() => setConfirmOpen(true)}
-                  disabled={submitting || loadingLignes || lignes.length === 0}
-                  className={cn(
-                    'sm:min-w-[220px]',
-                    hasManque &&
-                      'bg-danger text-danger-foreground hover:bg-danger/90'
-                  )}
-                >
-                  <CheckCircle2 className="mr-2 h-4 w-4" />
-                  Confirmer la validation
-                </Button>
-              </div>
+              <p className="text-xs text-muted-foreground">
+                Statut produit :{' '}
+                <span className="font-semibold text-foreground">
+                  {statutPrevu === 'litige' ? 'litige' : 'valide'}
+                </span>
+                {hasManque
+                  ? ' — notification fournisseur à l’enregistrement.'
+                  : ' — réception conforme.'}
+              </p>
             </>
           )}
+
+          <Separator />
+          <div className="flex flex-col gap-2 sm:flex-row sm:justify-end">
+            <RefuserReception
+              entree={selectedEntree}
+              fournisseur={getFournisseurNom(selectedEntree)}
+              date={formatDate(selectedEntree.date)}
+              disabled={submitting || loadingLignes}
+              onProcessed={(id) => {
+                setEntreesEnAttente((rows) => rows.filter((row) => row.id !== id));
+                handleBack();
+                loadEntreesEnAttente();
+              }}
+            />
+            <Button
+              type="button"
+              onClick={() => setConfirmOpen(true)}
+              disabled={submitting || loadingLignes || lignes.length === 0}
+              className={cn(
+                'sm:min-w-[220px]',
+                hasManque &&
+                  'bg-danger text-danger-foreground hover:bg-danger/90'
+              )}
+            >
+              <CheckCircle2 className="mr-2 h-4 w-4" />
+              Confirmer la validation
+            </Button>
+          </div>
         </section>
 
         <Dialog open={confirmOpen} onOpenChange={(open) => !submitting && setConfirmOpen(open)}>

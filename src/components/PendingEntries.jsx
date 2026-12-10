@@ -11,6 +11,7 @@
 import { useState, useEffect, useMemo, useCallback, useRef } from 'react';
 import { useData } from '../context/UnifiedDataContext';
 import { useAuth } from '../context/AuthContext';
+import RefuserReception from './RefuserReception';
 import { USE_SUPABASE } from '../config';
 import { toast } from '@/hooks/use-toast';
 import { Button } from '@/components/ui/button';
@@ -912,6 +913,18 @@ const PendingEntries = () => {
             <Separator />
 
             <div className="flex flex-col gap-2 sm:flex-row sm:justify-end">
+              <RefuserReception
+                entree={selectedEntree}
+                fournisseur={selectedEntree.fournisseur_nom}
+                date={formatDate(selectedEntree.date)}
+                dirty={dirty}
+                disabled={saving || validating}
+                onProcessed={(id) => {
+                  setEntrees((rows) => rows.filter((row) => row.id !== id));
+                  resetDetail();
+                  loadEntrees();
+                }}
+              />
               <Button
                 type="button"
                 variant="outline"

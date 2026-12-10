@@ -120,7 +120,7 @@ END $$;
 
 ALTER TABLE entrees
   ADD CONSTRAINT entrees_statut_check
-  CHECK (statut IN ('en_attente', 'valide', 'litige'));
+  CHECK (statut IN ('en_attente', 'valide', 'litige', 'refuse'));
 
 DO $$
 BEGIN
@@ -181,7 +181,7 @@ CREATE INDEX IF NOT EXISTS idx_entrees_statut ON entrees(statut);
 CREATE INDEX IF NOT EXISTS idx_entrees_validated_by ON entrees(validated_by);
 CREATE INDEX IF NOT EXISTS idx_entrees_created_by ON entrees(created_by);
 
-COMMENT ON COLUMN entrees.statut IS 'en_attente, valide ou litige';
+COMMENT ON COLUMN entrees.statut IS 'en_attente, valide, litige ou refuse';
 COMMENT ON COLUMN entrees.validated_at IS 'Date de validation de l''entrée';
 COMMENT ON COLUMN entrees.validated_by IS 'Compte ayant validé l''entrée';
 COMMENT ON COLUMN entrees.created_by IS 'Compte ayant créé l''entrée';
@@ -268,7 +268,8 @@ FROM entree_lignes el
 JOIN entrees e ON e.id = el.entree_id
 LEFT JOIN produits p ON p.id = el.produit_id
 LEFT JOIN variantes v ON v.id = el.variante_id
-LEFT JOIN produits vp ON vp.id = v.produit_id;
+LEFT JOIN produits vp ON vp.id = v.produit_id
+WHERE e.statut IS DISTINCT FROM 'refuse';
 
 COMMENT ON VIEW v_entree_lignes_detail IS
   'Détail lignes d''entrée avec quantités et valeurs envoyées / reçues / manquantes';
