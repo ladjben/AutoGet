@@ -53,7 +53,7 @@ export default function RefuserReception({ entree, fournisseur, date, disabled, 
       </DialogTrigger>
       <DialogContent>
         <DialogHeader>
-          <DialogTitle>Refuser la réception ?</DialogTitle>
+          <DialogTitle>Êtes-vous sûr de vouloir refuser la réception ?</DialogTitle>
           <DialogDescription>
             L’envoi de {fournisseur} du {date} sera retiré de la liste d’attente et exclu du calcul du montant dû.
             {dirty && ' Les modifications non enregistrées de cette fiche seront abandonnées.'}
